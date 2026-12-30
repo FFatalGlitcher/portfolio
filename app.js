@@ -388,7 +388,7 @@
       themeBtn.setAttribute('aria-label', day ? t('themeToNight', 'Включить ночной режим') : t('themeToDay', 'Включить дневной режим'));
     }
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', day ? '#f5eee1' : '#0b0a08');
+    if (meta) meta.setAttribute('content', day ? '#f5eee1' : '#090c0b');
     document.dispatchEvent(new CustomEvent('themechange'));
   }
   applyMode(docEl.dataset.mode === 'day' ? 'day' : 'night');
@@ -465,7 +465,7 @@
     }
     var PRESETS = [
       { name: 'Тёплый вечер',
-        night: palSet(['#0b0a08', '#0f0e0b', '#f6f0e4', '#d7cdbd', '#9c9080', '#c2f76a', '#0e1405', '#f2a35c', '#ffd3a4', '#f6f0e4', '#14110d', '#f6f0e4', '#c2f76a', '#f2a35c']),
+        night: palSet(['#090c0b', '#0d1210', '#fff8ef', '#e0d8cb', '#9a9284', '#ff8840', '#150b04', '#ffb464', '#ffd060', '#fff8ef', '#0f0c09', '#fff8ef', '#ff8840', '#ffb464']),
         day: palSet(['#f5eee1', '#efe5d2', '#231a12', '#3d3124', '#7a6b58', '#47761a', '#f8f4ec', '#b4601f', '#c97a34', '#241b12', '#f8f2e6', '#4a3521', '#5d8f20', '#c06a24']) },
       { name: 'Хвоя и медь',
         night: palSet(['#07100c', '#0a1712', '#eef5ec', '#c8d8ca', '#86a08c', '#86e0a2', '#05130a', '#e8a05a', '#f7c996', '#eef5ec', '#0a140e', '#eef5ec', '#86e0a2', '#e8a05a']),
@@ -628,7 +628,7 @@
       if (v['--green']) docEl.style.setProperty('--glow-g', hexToRgba(v['--green'], day ? .3 : .45));
       if (v['--amber']) docEl.style.setProperty('--glow-a', hexToRgba(v['--amber'], day ? .26 : .32));
       var meta = document.querySelector('meta[name="theme-color"]');
-      if (meta) meta.setAttribute('content', rgbToHex(v['--bg'] || '') || (day ? '#f5eee1' : '#0b0a08'));
+      if (meta) meta.setAttribute('content', rgbToHex(v['--bg'] || '') || (day ? '#f5eee1' : '#090c0b'));
       document.dispatchEvent(new CustomEvent('themechange'));
       suppressTheme = false;
     }
@@ -1089,8 +1089,8 @@
       el.sOut.textContent = Math.round(sc * 100) + '%';
       if (on) {
         var cs = getComputedStyle(sel);
-        el.c.value = rgbToHex(s.c) || rgbToHex(cs.color) || '#f6f0e4';
-        el.bg.value = rgbToHex(s.bg) || rgbToHex(cs.backgroundColor) || '#0b0a08';
+        el.c.value = rgbToHex(s.c) || rgbToHex(cs.color) || '#fff8ef';
+        el.bg.value = rgbToHex(s.bg) || rgbToHex(cs.backgroundColor) || '#090c0b';
       }
     }
     function bindAxis(key, range, num) {
